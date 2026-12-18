@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mahesh Bodireddy | VLSI Physical Design Engineer</title>
+<meta name="description" content="Portfolio of Mahesh Bodireddy, VLSI physical design engineer in Bengaluru. 28nm projects, skills and contact details.">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@100..125,400..800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Change colours here. --night is the background, --main the main colour, --glow the accent */
+:root{color-scheme:dark;--night:#11071f;--main:#7127ba;--glow:#c98bff;--disp:Saira,"Arial Narrow",sans-serif}
+@property --iso{syntax:"<number>";inherits:true;initial-value:0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{display:flex;flex-direction:column;font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;background:var(--night);color:#fff}
+h1,h2,h3{font-family:var(--disp);line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,6.4vw,88px);font-weight:750;font-stretch:112%;letter-spacing:-.02em}
+h2{font-size:clamp(32px,4vw,52px);font-weight:700;font-stretch:110%;letter-spacing:-.015em}
+h3{font-size:20px;font-weight:650}p{margin:0;max-width:62ch}a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.page{--ink:#fff;--mac:#b98cf0;--cell:#6d3bab;--clk:#fff;--r1:#ff9ee5;--r2:#9a6bdc;--line:#ffffff38}
+.blue{--bg:#11071f;--die:#24103f}.paper{--bg:#160a29;--die:#26123f}.deep{--bg:#11071f;--die:#210f3a}.peri{--bg:#200e3a;--die:#12081f}
+.coral{--bg:#6420a8;--line:#ffffff55}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{display:flex;align-items:center;gap:24px;padding:0 max(3vw,16px);height:60px;flex:none;position:relative;z-index:3}
+header>b{font:700 18px var(--disp);white-space:nowrap}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav a{flex:none;padding:0 12px;line-height:44px;text-decoration:none;font-weight:500;font-size:15px;opacity:.72}
+nav a:hover{opacity:1}nav a[aria-current]{opacity:1;font-weight:700}
+#wave{display:block;width:100%;height:14px;flex:none;position:relative;z-index:3}
+#wave path{fill:none;stroke-width:2;vector-effect:non-scaling-stroke}
+#wave .w0{stroke:#4a2a70}#wave .w1{stroke:var(--glow);stroke-width:3}
+@media(max-width:760px){header>b{display:none}nav{margin:0 -8px}header{height:52px}}
+#track{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+#track::-webkit-scrollbar{display:none}
+.page{--d:0;--a:0;flex:0 0 100%;height:100%;overflow:hidden auto;scroll-snap-align:start;scroll-snap-stop:always;background:var(--glowbg,none) var(--bg);color:var(--ink);display:grid;padding:clamp(24px,4vh,56px) max(5vw,20px) 88px}
+.in{width:100%;max-width:1240px;margin:auto;display:grid;gap:clamp(24px,4vw,64px);align-items:center}
+.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.txt{display:grid;gap:20px;transform:translateX(calc(var(--d)*-70px))}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.45}
+.note{font-size:14px;opacity:.8}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid var(--ink);border-radius:4px;background:none;font-weight:650;text-decoration:none;transition:background .2s,color .2s}
+.btn.f,.btn:hover{background:var(--ink);color:var(--bg)}.btn.f:hover{background:var(--glow);border-color:var(--glow);color:#11071f}
+/* chip drawing: a stack of layers that separates while its page slides */
+.scene{perspective:1500px;justify-self:center;width:min(100%,68dvh,600px);min-width:min(100%,300px)}
+.die{--k:max(var(--a),var(--iso));position:relative;aspect-ratio:1;transform-style:preserve-3d;transition:--iso .9s cubic-bezier(.6,0,.2,1);transform:scale(calc(1 - .3*var(--k))) rotateX(calc(var(--k)*54deg)) rotateZ(calc(var(--k)*-38deg))}
+.die.iso{--iso:1}
+.die>*{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(calc(var(--k)*var(--n)*52px));will-change:transform;overflow:visible}
+.ly .g{opacity:0;transition:opacity .5s calc(var(--i,0)*55ms)}.ly.on .g{opacity:1}
+.ly .w{fill:none;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s calc(var(--i,0)*70ms) ease-in-out}.ly.on .w{stroke-dashoffset:0}
+.snap .g,.snap .w{transition:none}
+#home{--glowbg:radial-gradient(circle at 74% 50%,#7127bacc,#3a1466 24%,transparent 52%)}
+#contact{--glowbg:radial-gradient(circle at 85% 90%,#7127bab0,transparent 55%)}
+.face{justify-self:center;width:min(100%,62dvh,460px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 12%;box-shadow:0 0 0 12px #ffffff14,0 0 90px #a64dffa0;transform:translateX(calc(var(--d)*90px)) scale(calc(1 - .25*var(--a)))}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.scene{width:min(100%,440px)}#home{--glowbg:radial-gradient(circle at 50% 72%,#7127bacc,#3a1466 30%,transparent 62%)}.face{width:min(78%,360px);margin-top:16px}}
+</style>
+<header><b>Mahesh Bodireddy</b><nav aria-label="Pages" id="nav">
+<a href="#home">Home</a><a href="#flow">Design flow</a><a href="#orca">ORCA_TOP</a><a href="#rptop">RPTOP</a><a href="#footstep">Footstep power</a><a href="#skills">Skills</a><a href="#background">Background</a><a href="#contact">Contact</a></nav></header>
+<svg id="wave" viewBox="0 0 1600 14" preserveAspectRatio="none" aria-hidden="true"><path class="w0"/><path class="w1" pathLength="1"/></svg>
+
+<main id="track" tabindex="-1">
+<section class="page blue" id="home"><div class="in two">
+<div class="txt"><h1>Mahesh Bodireddy</h1>
+<p class="lead"><strong>VLSI physical design engineer in Bengaluru.</strong> I take 28nm blocks from netlist to routed layout: floorplan, macro placement, clock tree, routing and timing analysis.</p>
+<div class="btns"><a class="btn f" href="#orca">See my projects</a><a class="btn" href="#contact">Contact me</a></div></div>
+<img class="face" src="photo.jpg" width="760" height="849" alt="Portrait of Mahesh Bodireddy">
+</div></section>
+
+<style>
+.steps{display:grid;border-top:2px solid var(--ink)}
+.steps button{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:4px 16px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 12px;min-height:48px;align-items:center;font-size:15px;line-height:1.35;transition:background .25s,color .25s}
+.steps b{font:650 18px/1.1 var(--disp)}
+.steps button:hover{background:var(--die)}.steps [aria-pressed=true]{background:var(--mac);color:var(--bg)}
+#flow .side{display:grid;gap:18px;justify-items:center}
+@media(max-width:520px){.steps button{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){#flow .side{order:-1}}
+</style>
+<section class="page paper" id="flow"><div class="in two">
+<div class="txt"><h2>From netlist to sign-off checks</h2><p>Pick a step to see the chip at that point in the flow.</p><div class="steps" id="steps"></div></div>
+<div class="side"><div class="scene"><div class="die" id="fdie" data-kind="flow" role="img" aria-label="Chip drawing that builds up step by step through the physical design flow"></div></div>
+<button class="btn" id="iso" aria-pressed="false">Separate the layers</button></div>
+</div></section>
+
+<style>
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 20px;margin:0}
+.st div{border-top:2px solid var(--ink);padding-top:8px}
+.st dd{margin:0;font:700 clamp(24px,2.7vw,38px)/1.05 var(--disp)}.st dt{font-size:14px;line-height:1.3}.st div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.did{margin:0;padding:0;list-style:none;display:grid;gap:10px}.did li{padding-left:22px;position:relative;max-width:64ch;line-height:1.45}
+.did li::before{content:"";position:absolute;left:0;top:.42em;width:10px;height:10px;background:var(--glow)}.coral .did li::before{background:var(--ink)}
+figure{margin:0;display:grid;gap:14px;justify-items:center}figcaption{text-align:center}
+</style>
+<section class="page deep" id="orca"><div class="in two">
+<div class="txt"><h2>ORCA_TOP, a 28nm memory-integrated block</h2>
+<dl class="st"><div><dt>standard cells</dt><dd>52,047</dd></div><div><dt>macros</dt><dd>40</dd></div><div><dt>clock target</dt><dd>430 MHz</dd></div><div><dt>clocks</dt><dd>4</dd></div><div><dt>metal layers</dt><dd>9</dd></div><div><dt>clock period</dt><dd>2.33 ns</dd></div></dl>
+<ul class="did"><li><b>Floorplan:</b> placed macros and IO pins by connectivity, then reworked the arrangement to open routing space between 40 macros.</li>
+<li><b>Implementation:</b> ran placement optimization, CTS and routing on a memory-heavy block.</li>
+<li><b>Timing:</b> reviewed SDC constraints and setup and hold violations in PrimeTime to support closure.</li>
+<li><b>Checks:</b> resolved DRC issues including shorts, worked with LVS, and explored multi-voltage design with UPF.</li></ul>
+<p class="note">Synopsys ICC2, PrimeTime and Design Compiler</p></div>
+<figure><div class="scene"><div class="die" data-kind="orca" role="img" aria-label="Illustrated floorplan with 40 macros around the edge and standard cells in the middle"></div></div><figcaption class="note">Illustration of a 40-macro floorplan, not a tool screenshot</figcaption></figure>
+</div></section>
+
+<section class="page peri" id="rptop"><div class="in two">
+<figure><div class="scene"><div class="die" data-kind="rptop" role="img" aria-label="Illustrated floorplan with six large macros and standard cells"></div></div><figcaption class="note">Illustration of a 6-macro floorplan, not a tool screenshot</figcaption></figure>
+<div class="txt"><h2>RPTOP, a 28nm multi-macro block</h2>
+<dl class="st"><div><dt>standard cells</dt><dd>6,000</dd></div><div><dt>macros</dt><dd>6</dd></div><div><dt>clock target</dt><dd>50 MHz</dd></div><div><dt>clock</dt><dd>1</dd></div><div><dt>metal layers</dt><dd>8</dd></div><div><dt>clock period</dt><dd>20 ns</dd></div></dl>
+<ul class="did"><li><b>Floorplan:</b> set macro locations, halos and placement blockages, and planned IO pins around signal connections.</li>
+<li><b>Implementation:</b> worked through placement, CTS and routing, checking the design at each stage.</li>
+<li><b>Congestion and DRC:</b> read the reports, found layout issues and changed the design to improve placement and routing.</li>
+<li><b>Analysis:</b> reviewed timing and IR-drop reports to find possible problems.</li></ul>
+<p class="note">Synopsys ICC2 and PrimeTime</p></div>
+</div></section>
+
+<style>
+#circ{width:100%;max-width:600px;height:auto;display:block;overflow:visible}
+#circ rect{fill:#11071f}#circ text{fill:#fff;font:600 21px "Hanken Grotesk",sans-serif;text-anchor:middle}
+#circ path{fill:none;stroke:#11071f;stroke-width:3}#circ .pw{stroke:#fff;stroke-width:8}
+#circ .q{stroke:#11071f;stroke-width:8;stroke-dasharray:.07 2;stroke-dashoffset:.08}
+#circ.go .q{animation:q 1.5s linear}@keyframes q{to{stroke-dashoffset:-1}}
+#circ #tile{fill:#fff;transition:transform .15s}#circ.go #tile{transform:translateY(7px)}
+#circ .lcd{fill:#ecdcff}#circ .lcdt{fill:#11071f;font:600 20px ui-monospace,monospace}
+</style>
+<section class="page coral" id="footstep"><div class="in two">
+<div class="txt"><h2>Smart footstep power generating system</h2>
+<p class="lead">A floor tile that turns footsteps into stored electricity. I led a team of four for five months.</p>
+<ul class="did"><li><b>Harvest:</b> piezoelectric modules convert the kinetic energy of each step into electricity.</li>
+<li><b>Store:</b> a charging module feeds a Li-ion battery, with voltage regulation on a PCB.</li>
+<li><b>Control:</b> an Arduino works with RFID, voltage sensors and a relay that manages power flow.</li>
+<li><b>Monitor:</b> an I2C LCD shows readings in real time.</li></ul>
+<div class="btns"><button class="btn f" id="step">Take a step</button></div></div>
+<figure><svg id="circ" viewBox="0 0 600 490" role="img" aria-label="Block diagram: piezo tile to regulator PCB to charging module to Li-ion battery to relay, with an Arduino connected to RFID, LCD, voltage sensors and relay">
+<path d="M215 245H170M240 290V335H130V370M300 290V370M360 290V335H465V370"/>
+<path class="pw" d="M170 65H215M385 65H430M530 120V190M530 300V370"/><path class="q" pathLength="1" d="M85 65H515Q530 65 530 80V425"/>
+<rect id="tile" x="0" y="10" width="170" height="110"/><rect x="215" y="10" width="170" height="110"/><rect x="430" y="10" width="170" height="110"/><rect x="0" y="190" width="170" height="110"/><rect x="215" y="190" width="170" height="110"/><rect x="430" y="190" width="170" height="110"/><rect class="lcd" x="0" y="370" width="170" height="110" stroke="#11071f" stroke-width="5"/><rect x="215" y="370" width="170" height="110"/><rect x="430" y="370" width="170" height="110"/>
+<text x="85" y="60" style="fill:#11071f">Piezo<tspan x="85" dy="26">floor tile</tspan></text><text x="300" y="60">Regulator<tspan x="300" dy="26">PCB</tspan></text><text x="515" y="60">Charging<tspan x="515" dy="26">module</tspan></text><text x="85" y="252">RFID</text><text x="300" y="252">Arduino</text><text x="515" y="240">Li-ion<tspan x="515" dy="26">battery</tspan></text><text x="300" y="420">Voltage<tspan x="300" dy="26">sensors</tspan></text><text x="515" y="432">Relay</text>
+<text class="lcdt" x="85" y="420">LCD (I2C)<tspan x="85" dy="28" id="cnt">Steps: 0</tspan></text></svg>
+<figcaption class="note">Simplified block diagram. The step counter is a demo.</figcaption></figure>
+</div></section>
+
+<style>
+.gantt{display:grid;gap:8px;--c:9.5em}
+.gantt>div{display:grid;grid-template-columns:var(--c) minmax(0,1fr);align-items:center;gap:12px;font-weight:600}
+.bar{position:relative;height:44px;background:var(--die)}.bar i{position:absolute;inset-block:0;background:var(--mac);color:var(--bg);font-style:normal;font-size:15px;font-weight:600;display:flex;align-items:center;padding:0 12px;white-space:nowrap;overflow:hidden;left:calc(var(--l)*1%);width:calc(var(--w)*1%)}
+.bar .c{background:var(--glow);color:#11071f}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px}
+.cols>div{border-top:2px solid var(--ink);padding-top:14px;display:grid;gap:8px;align-content:start}
+.files{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}.files dt{font-weight:700}.files dd{margin:0}
+.tall{gap:clamp(24px,4vh,44px)}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.gantt>div{grid-template-columns:minmax(0,1fr);gap:4px}.bar i{padding:0 8px;font-size:13px}}
+</style>
+<section class="page paper" id="skills"><div class="in tall">
+<h2>Tools and skills across the flow</h2>
+<div class="gantt">
+<div>Design Compiler<div class="bar"><i style="--l:0;--w:22">Synthesis</i></div></div>
+<div>ICC2, Innovus<div class="bar"><i style="--l:22;--w:56">Floorplan to routing</i></div></div>
+<div>PrimeTime<div class="bar"><i class="c" style="--l:78;--w:22">Timing</i></div></div>
+<div>TCL and Linux<div class="bar"><i style="--l:0;--w:100">Running, automating and debugging every step</i></div></div></div>
+<div class="cols">
+<div><h3>Physical design</h3><p>Floorplanning, macro placement, power planning, placement, CTS and routing, with congestion analysis, timing closure concepts and DRC debugging.</p></div>
+<div><h3>Timing and low power</h3><p>STA fundamentals, setup and hold, clock domains, netlists and SDC constraints. Basics of UPF, multi-voltage design and power domains.</p></div>
+<div><h3>Design files</h3><dl class="files"><dt>.lib</dt><dd>cell timing and power</dd><dt>LEF</dt><dd>cell and layer geometry</dd><dt>DEF</dt><dd>placed and routed design</dd><dt>SDC</dt><dd>timing constraints</dd><dt>Netlist</dt><dd>gates and connections</dd></dl></div>
+</div></div></section>
+
+<section class="page peri" id="background"><div class="in tall">
+<h2>Seven years in electronics, now focused on silicon</h2>
+<div class="gantt" style="--c:6.5em">
+<div>2019 – 2022<div class="bar"><i style="--l:0;--w:43">Diploma, ECE</i></div></div>
+<div>2022 – 2025<div class="bar"><i style="--l:43;--w:43">B.Tech, ECE</i></div></div>
+<div>2025 – 2026<div class="bar"><i class="c" style="--l:78;--w:22">Training</i></div></div></div>
+<div class="cols">
+<div><h3>VLSI physical design training</h3><p><b>VLSI Guru Institute</b><br>July 2025 – April 2026</p><p>Structured, project-based training in synthesis, STA and the full physical design flow with Design Compiler, PrimeTime and ICC2.</p></div>
+<div><h3>Education</h3><p><b>B.Tech in ECE, CGPA 8.92</b><br>N.B.K.R. Institute of Science &amp; Technology, Vidyanagar</p><p><b>Diploma in ECE, CGPA 8.76</b><br>Government Polytechnic College, Pillaripattu Nesanur</p></div>
+<div><h3>Leadership</h3><ul class="did"><li>President of the ECE department's Exemplars Association, NBKRIST</li><li>Organized three national-level technical symposiums and one socio symposium</li><li>Newsletter editor for college updates and student activities</li><li>Ran the college's social media and event promotion</li></ul></div>
+</div></div></section>
+
+<style>
+#contact .in{justify-items:start;gap:28px}
+#mail{font:700 clamp(21px,4.6vw,60px)/1.1 var(--disp);letter-spacing:-.015em;text-decoration-thickness:3px;text-underline-offset:.16em;overflow-wrap:anywhere}
+#tel{font:650 clamp(21px,2.6vw,34px)/1.1 var(--disp);text-decoration-thickness:2px;text-underline-offset:.16em}
+#contact .scene{position:absolute;right:-8%;bottom:-30%;width:min(80vw,820px);opacity:.22;pointer-events:none}
+#contact{position:relative;overflow:hidden}#contact .txt{position:relative;gap:28px;justify-items:start}
+#pn{position:fixed;right:max(3vw,16px);bottom:18px;display:flex;gap:8px;z-index:4}
+#pn button{width:52px;height:52px;border:0;border-radius:4px;background:var(--main);color:#fff;outline:1.5px solid #ffffff55;display:grid;place-items:center}
+#pn button:hover{background:var(--glow);color:#11071f}#pn button:disabled{opacity:.35;cursor:default}#pn svg{width:24px;fill:none;stroke:currentColor;stroke-width:2.5}
+#wipe{position:fixed;inset:0;z-index:5;pointer-events:none;display:grid;grid-template-rows:repeat(9,1fr);overflow:hidden}
+#wipe i{transform:translateX(-101%);margin-bottom:-1px;background:var(--main)}#wipe i:nth-child(3n){background:var(--glow)}#wipe i:nth-child(3n+1){background:#11071f}
+</style>
+<section class="page blue" id="contact"><div class="scene" aria-hidden="true"><div class="die" data-kind="flow"></div></div><div class="in">
+<div class="txt"><h2>Hiring for physical design? Let's talk.</h2>
+<a id="mail" href="mailto:bmaheshreddy985@gmail.com">bmaheshreddy985@gmail.com</a>
+<a id="tel" href="tel:+919553317473">+91 95533 17473</a>
+<div class="btns"><button class="btn f" id="copy">Copy email</button><a class="btn" href="https://www.linkedin.com/in/mahesh-bodi-reddy/" target="_blank" rel="noopener">LinkedIn profile</a></div>
+<p>Bengaluru, Karnataka, India</p></div></div></section>
+</main>
+<div id="pn"><button id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button id="next" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const STEPS=[
+ ['Synthesis','Turn RTL into a gate-level netlist that meets the SDC constraints.'],
+ ['Floorplan','Fix the block size, IO pins and macro positions, with halos and blockages.'],
+ ['Power plan','Lay the VDD and VSS mesh that keeps IR drop low.'],
+ ['Placement','Place standard cells in rows, balancing timing and congestion.'],
+ ['Clock tree','Build the tree so the clock reaches every flop with low skew.'],
+ ['Routing','Connect every net in metal while meeting the DRC rules.'],
+ ['Sign-off','Check setup and hold with STA, then DRC and LVS. The pink path is the critical one.']];
+
+/* ---- chip drawing (600 x 600 units) ---- */
+function macros(kind){
+ const m=[];
+ if(kind==='orca'){const xs=[];for(let i=0,x=30;i<10;i++){xs.push(x);x+=50+(i%2?7.5:2)}
+  for(const y of[30,78])for(const x of xs)m.push([x,y,50,42]);
+  for(let r=0;r<5;r++)for(const c of[0,1,8,9])m.push([xs[c],134+r*(r%2?49:49),50,42])}
+ if(kind==='rptop')m.push([34,34,130,110],[34,156,130,110],[34,330,130,110],[436,34,130,150],[436,210,130,150],[230,34,140,84]);
+ if(kind==='flow')m.push([34,34,120,90],[166,34,120,90],[34,140,90,120],[34,272,90,120],[446,34,120,90],[476,140,90,120],[476,272,90,120],[34,476,150,90]);
+ return m}
+let uid=0;
+function buildDie(el){
+ const kind=el.dataset.kind,M=macros(kind),id='h'+uid++;
+ let seed=kind.length*97+13;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const hit=(x,y,w,h,p=6)=>M.some(m=>x<m[0]+m[2]+p&&x+w>m[0]-p&&y<m[1]+m[3]+p&&y+h>m[1]-p);
+ const L=(n,req,body)=>`<svg class="ly on" data-r="${req}" style="--n:${n}" viewBox="0 0 600 600" aria-hidden="true">${body}</svg>`;
+ let pads='';for(let i=0;i<22;i++){const p=32+i*25;pads+=`M${p} 4h11v12h-11zM${p} 584h11v12h-11zM4 ${p}h12v11h-12zM584 ${p}h12v11h-12z`}
+ const mac=M.map(([x,y,w,h],i)=>{let pins='';for(let p=x+8;p<x+w-6;p+=9)pins+=`M${p} ${y+h-6}v6`;
+  return`<g class="g" style="--i:${i%12}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id})" stroke="var(--mac)" stroke-width="2"/><path d="${pins}" stroke="var(--mac)" stroke-width="3"/></g>`}).join('');
+ const base=`<defs><pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--die)"/><rect width="3" height="8" fill="var(--mac)" opacity=".55"/></pattern></defs><rect width="600" height="600" fill="var(--die)"/><rect x="22" y="22" width="556" height="556" fill="none" stroke="var(--mac)" stroke-width="1.5" opacity=".7"/>`;
+ let pw='';for(let i=0;i<9;i++){const p=56+i*61;pw+=`<path class="w" pathLength="1" style="--i:${i}" d="M${p} 22V578" stroke="var(--r2)" stroke-width="4" opacity=".4"/><path class="w" pathLength="1" style="--i:${i}" d="M22 ${p}H578" stroke="var(--r2)" stroke-width="4" opacity=".4"/>`}
+ const B=Array(12).fill(''),sparse=kind==='rptop'?.35:.1;
+ for(let y=32;y<564;y+=10)for(let x=30;x<566;){const w=4+Math.floor(R()*R()*18);if(x+w<570&&!hit(x,y,w,7)&&R()>sparse)B[Math.min(11,Math.floor((x+R()*90)/58))]+=`M${x} ${y}h${w}v7h-${w}z`;x+=w+1.5}
+ const cells=B.map((d,i)=>`<path class="g" style="--i:${i}" d="${d}" fill="var(--cell)"/>`).join('');
+ const T=[[],[],[],[]],sink=[];
+ (function tree(x,y,s,l){if(l>3)return;const h=l%2===0;T[l].push(h?`M${x-s} ${y}H${x+s}`:`M${x} ${y-s}V${y+s}`);
+  for(const k of[-1,1]){const a=h?x+k*s:x,b=h?y:y+k*s;l===3?sink.push([a,b]):tree(a,b,h?s:s/2,l+1)}})(300,330,120,0);
+ const clk=T.map((t,i)=>`<path class="w" pathLength="1" style="--i:${i*5}" d="${t.join('')}" stroke="var(--clk)" stroke-width="${5-i}"/>`).join('')+sink.map(s=>`<rect class="g" style="--i:22" x="${s[0]-5}" y="${s[1]-5}" width="10" height="10" fill="var(--clk)"/>`).join('');
+ const W=Array(8).fill(''),g=v=>Math.round(v/6)*6;
+ const N=kind==='rptop'?56:96;
+ for(let i=0;i<N;i++){const x=g(36+R()*528),y=g(150+R()*414),x2=g(Math.max(30,Math.min(570,x+(R()-.5)*260))),y2=g(Math.max(30,Math.min(570,y+(R()-.5)*260))),mx=g((x+x2)/2);W[i%8]+=i%3?`M${x} ${y}H${x2}V${y2}`:`M${x} ${y}H${mx}V${y2}H${x2}`}
+ const rt=W.map((d,i)=>`<path class="w" pathLength="1" style="--i:${i}" d="${d}" stroke="var(${i%4===0?'--r1':'--r2'})" stroke-width="1.8" opacity="${i%4===0?.95:.75}"/>`).join('');
+ let h=L(0,0,base)+L(.6,1,`<path class="g" d="${pads}" fill="var(--mac)"/>`+mac)+L(1.4,2,pw)+L(2.2,3,cells);
+ h+=L(3.1,4,clk);
+ h+=L(4,5,rt);
+ if(kind==='flow'){
+  h+=L(5,6,`<path class="w" pathLength="1" d="M186 426H258V354H318V450H396V390H438" stroke="var(--r1)" stroke-width="8"/>`+[[168,408],[438,372]].map(p=>`<rect class="g" x="${p[0]}" y="${p[1]}" width="36" height="36" fill="var(--r1)" stroke="var(--die)" stroke-width="4"/>`).join(''));
+  const P=[[110,150],[110,300],[110,450],[250,200],[250,380],[390,130],[390,290],[390,460],[510,300]],E=[[0,3],[1,3],[1,4],[2,4],[3,5],[3,6],[4,6],[4,7],[5,8],[6,8],[7,8]];
+  h+=L(1,'n',`<g class="g"><path d="${E.map(e=>`M${P[e[0]]}L${P[e[1]]}`).join('')}" stroke="var(--r2)" stroke-width="3"/>${P.map(p=>`<path transform="translate(${p[0]-26} ${p[1]-24})" d="M0 0H24A24 24 0 0 1 24 48H0Z" fill="var(--mac)"/>`).join('')}</g>`)}
+ el.innerHTML=h;setStage(el,6)}
+function setStage(el,s){for(const l of el.querySelectorAll('.ly'))l.classList.toggle('on',l.dataset.r==='n'?s===0:s>=+l.dataset.r)}
+function play(el){if(calm.matches)return;clearInterval(el.t);el.classList.add('snap');setStage(el,0);void el.offsetWidth;el.classList.remove('snap');
+ let s=kindStart(el);const tick=()=>{setStage(el,s);if(el.id==='fdie')mark(s);if(++s>6)clearInterval(el.t)};tick();el.t=setInterval(tick,el.id==='fdie'?1100:480)}
+const kindStart=el=>el.id==='fdie'?0:1;
+const mark=s=>$$('#steps button').forEach((b,i)=>b.setAttribute('aria-pressed',i===s));
+$$('.die').forEach(buildDie);
+
+$('#steps').innerHTML=STEPS.map(([t,d])=>`<button aria-pressed="false"><b>${t}</b><span>${d}</span></button>`).join('');mark(6);
+$$('#steps button').forEach((b,i)=>b.onclick=()=>{clearInterval($('#fdie').t);setStage($('#fdie'),i);mark(i)});
+$('#iso').onclick=e=>{const on=$('#fdie').classList.toggle('iso');e.target.textContent=on?'Stack the layers':'Separate the layers';e.target.setAttribute('aria-pressed',on)};
+
+/* ---- sliding pages ---- */
+const track=$('#track'),pages=$$('.page'),links=$$('#nav a'),seen=new Set();
+let cur=-1,busy=false,settle;
+let d='M0 12';for(let x=0;x<1600;x+=50)d+=`H${x+25}V2H${x+50}V12`;$$('#wave path').forEach(p=>p.setAttribute('d',d));
+const lit=$('#wave .w1');lit.style.strokeDasharray='1 1';
+function enter(i){if(i===cur)return;cur=i;
+ links.forEach((a,k)=>k===i?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const n=$('#nav'),a=links[i];n.scrollTo({left:a.offsetLeft-n.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});
+ $('#prev').disabled=i===0;$('#next').disabled=i===pages.length-1;
+ if(!seen.has(i)){seen.add(i);const q=pages[i].querySelector('.die');if(q&&pages[i].id!=='contact')play(q)}
+ clearTimeout(settle);settle=setTimeout(()=>{try{history.replaceState(null,'','#'+pages[i].id)}catch{}},500)}
+function sync(){const w=track.clientWidth||1,p=track.scrollLeft/w;
+ pages.forEach((s,i)=>{const d=calm.matches?0:Math.max(-1,Math.min(1,i-p));s.style.setProperty('--d',d.toFixed(3));s.style.setProperty('--a',Math.abs(d).toFixed(3))});
+ lit.style.strokeDashoffset=1-(p+1)/pages.length;enter(Math.max(0,Math.min(pages.length-1,Math.round(p))))}
+let raf=0;track.addEventListener('scroll',()=>{raf||=requestAnimationFrame(()=>{raf=0;sync()})},{passive:true});
+const jump=i=>{track.scrollTo({left:i*track.clientWidth,behavior:'instant'});sync()};
+async function go(i){if(busy||i<0||i>=pages.length||i===cur)return;
+ if(calm.matches)return jump(i);
+ if(Math.abs(i-cur)===1)return track.scrollTo({left:i*track.clientWidth,behavior:'smooth'});
+ /* far jumps: rows sweep across like standard cell rows */
+ busy=true;const s=i>cur?1:-1,run=(a,b,fill)=>Promise.all($$('#wipe i').map((r,k)=>r.animate([{transform:`translateX(${a*s}%)`},{transform:`translateX(${b*s}%)`}],{duration:380,delay:(k*5%9)*28,easing:'cubic-bezier(.7,0,.2,1)',fill}).finished));
+ try{await run(101,0,'both');jump(i);await run(0,-101,'both')}finally{$$('#wipe i').forEach(r=>r.getAnimations().forEach(a=>a.cancel()));busy=false}}
+const idx=h=>pages.findIndex(p=>'#'+p.id===h);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&idx(a.hash)>=0){e.preventDefault();go(idx(a.hash))}});
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();go(cur+k)}});
+let last=0,lock=0;track.addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+ const t=performance.now(),fresh=t-last>160;last=t;const p=pages[cur],dn=e.deltaY>0,edge=dn?p.scrollTop+p.clientHeight>=p.scrollHeight-2:p.scrollTop<=1;
+ if(edge&&fresh&&t>lock){lock=t+700;go(cur+(dn?1:-1))}},{passive:true});
+addEventListener('hashchange',()=>{const i=idx(location.hash);if(i>=0)go(i)});
+const roTrack=new ResizeObserver(()=>{if(cur>=0)jump(cur)});
+const first=Math.max(0,idx(location.hash));jump(first);roTrack.observe(track);
+
+/* ---- small interactions ---- */
+let steps=0,tm;$('#step').onclick=()=>{const c=$('#circ');c.classList.remove('go');void c.getBoundingClientRect();c.classList.add('go');$('#cnt').textContent='Steps: '+ ++steps;clearTimeout(tm);tm=setTimeout(()=>c.classList.remove('go'),1500)};
+$('#copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText('bmaheshreddy985@gmail.com');b.textContent='Email copied'}catch{const r=document.createRange();r.selectNodeContents($('#mail'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected, press Ctrl+C'}setTimeout(()=>b.textContent='Copy email',2200)};
+}</script>
+</body></html>
