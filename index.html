@@ -9,8 +9,8 @@
 :root{color-scheme:dark;--night:#11071f;--main:#7127ba;--glow:#c98bff;--disp:Saira,"Arial Narrow",sans-serif}
 @property --iso{syntax:"<number>";inherits:true;initial-value:0}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0;overflow:hidden}
-body{display:flex;flex-direction:column;font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;background:var(--night);color:#fff}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{margin:0;overflow-x:clip;font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;background:var(--night);color:#fff}
 h1,h2,h3{font-family:var(--disp);line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(44px,6.4vw,88px);font-weight:750;font-stretch:112%;letter-spacing:-.02em}
 h2{font-size:clamp(32px,4vw,52px);font-weight:700;font-stretch:110%;letter-spacing:-.015em}
@@ -20,10 +20,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .page{--ink:#fff;--mac:#b98cf0;--cell:#6d3bab;--clk:#fff;--r1:#ff9ee5;--r2:#9a6bdc;--line:#ffffff38}
 .blue{--bg:#11071f;--die:#24103f}.paper{--bg:#160a29;--die:#26123f}.deep{--bg:#11071f;--die:#210f3a}.peri{--bg:#200e3a;--die:#12081f}
 .coral{--bg:#6420a8;--line:#ffffff55}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
 <style>
+#top{position:sticky;top:0;z-index:4;background:var(--night)}
 header{display:flex;align-items:center;gap:24px;padding:0 max(3vw,16px);height:60px;flex:none;position:relative;z-index:3}
 header>b{font:700 18px var(--disp);white-space:nowrap}
 nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
@@ -32,13 +33,11 @@ nav a:hover{opacity:1}nav a[aria-current]{opacity:1;font-weight:700}
 #wave{display:block;width:100%;height:14px;flex:none;position:relative;z-index:3}
 #wave path{fill:none;stroke-width:2;vector-effect:non-scaling-stroke}
 #wave .w0{stroke:#4a2a70}#wave .w1{stroke:var(--glow);stroke-width:3}
-@media(max-width:760px){header>b{display:none}nav{margin:0 -8px}header{height:52px}}
-#track{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
-#track::-webkit-scrollbar{display:none}
-.page{--d:0;--a:0;flex:0 0 100%;height:100%;overflow:hidden auto;scroll-snap-align:start;scroll-snap-stop:always;background:var(--glowbg,none) var(--bg);color:var(--ink);display:grid;padding:clamp(24px,4vh,56px) max(5vw,20px) 88px}
+@media(max-width:760px){header>b{display:none}nav{margin:0 -8px}header{height:52px}html{scroll-padding-top:66px}.page{min-height:calc(100svh - 66px)!important}}
+.page{--d:0;--a:0;min-height:calc(100vh - 74px);min-height:calc(100svh - 74px);overflow:clip;background:var(--glowbg,none) var(--bg);color:var(--ink);display:grid;padding:clamp(24px,4vh,56px) max(5vw,20px) 88px}
 .in{width:100%;max-width:1240px;margin:auto;display:grid;gap:clamp(24px,4vw,64px);align-items:center}
 .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.txt{display:grid;gap:20px;transform:translateX(calc(var(--d)*-70px))}
+.txt{display:grid;gap:20px}
 .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.45}
 .note{font-size:14px;opacity:.8}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
@@ -54,12 +53,12 @@ nav a:hover{opacity:1}nav a[aria-current]{opacity:1;font-weight:700}
 .snap .g,.snap .w{transition:none}
 #home{--glowbg:radial-gradient(circle at 74% 50%,#7127bacc,#3a1466 24%,transparent 52%)}
 #contact{--glowbg:radial-gradient(circle at 85% 90%,#7127bab0,transparent 55%)}
-.face{justify-self:center;width:min(100%,62dvh,460px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 12%;box-shadow:0 0 0 12px #ffffff14,0 0 90px #a64dffa0;transform:translateX(calc(var(--d)*90px)) scale(calc(1 - .25*var(--a)))}
+.face{justify-self:center;width:min(100%,62dvh,460px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 12%;box-shadow:0 0 0 12px #ffffff14,0 0 90px #a64dffa0;transform:scale(calc(1 - .25*var(--a)))}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.scene{width:min(100%,440px)}#home{--glowbg:radial-gradient(circle at 50% 72%,#7127bacc,#3a1466 30%,transparent 62%)}.face{width:min(78%,360px);margin-top:16px}}
 </style>
-<header><b>Mahesh Bodireddy</b><nav aria-label="Pages" id="nav">
+<div id="top"><header><b>Mahesh Bodireddy</b><nav aria-label="Pages" id="nav">
 <a href="#home">Home</a><a href="#flow">Design flow</a><a href="#orca">ORCA_TOP</a><a href="#rptop">RPTOP</a><a href="#footstep">Footstep power</a><a href="#skills">Skills</a><a href="#background">Background</a><a href="#contact">Contact</a></nav></header>
-<svg id="wave" viewBox="0 0 1600 14" preserveAspectRatio="none" aria-hidden="true"><path class="w0"/><path class="w1" pathLength="1"/></svg>
+<svg id="wave" viewBox="0 0 1600 14" preserveAspectRatio="none" aria-hidden="true"><path class="w0"/><path class="w1" pathLength="1"/></svg></div>
 
 <main id="track" tabindex="-1">
 <section class="page blue" id="home"><div class="in two">
@@ -185,8 +184,6 @@ figure{margin:0;display:grid;gap:14px;justify-items:center}figcaption{text-align
 #pn{position:fixed;right:max(3vw,16px);bottom:18px;display:flex;gap:8px;z-index:4}
 #pn button{width:52px;height:52px;border:0;border-radius:4px;background:var(--main);color:#fff;outline:1.5px solid #ffffff55;display:grid;place-items:center}
 #pn button:hover{background:var(--glow);color:#11071f}#pn button:disabled{opacity:.35;cursor:default}#pn svg{width:24px;fill:none;stroke:currentColor;stroke-width:2.5}
-#wipe{position:fixed;inset:0;z-index:5;pointer-events:none;display:grid;grid-template-rows:repeat(9,1fr);overflow:hidden}
-#wipe i{transform:translateX(-101%);margin-bottom:-1px;background:var(--main)}#wipe i:nth-child(3n){background:var(--glow)}#wipe i:nth-child(3n+1){background:#11071f}
 </style>
 <section class="page blue" id="contact"><div class="scene" aria-hidden="true"><div class="die" data-kind="flow"></div></div><div class="in">
 <div class="txt"><h2>Hiring for physical design? Let's talk.</h2>
@@ -195,8 +192,7 @@ figure{margin:0;display:grid;gap:14px;justify-items:center}figcaption{text-align
 <div class="btns"><button class="btn f" id="copy">Copy email</button><a class="btn" href="https://www.linkedin.com/in/mahesh-bodi-reddy/" target="_blank" rel="noopener">LinkedIn profile</a></div>
 <p>Bengaluru, Karnataka, India</p></div></div></section>
 </main>
-<div id="pn"><button id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button id="next" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div>
-<div id="wipe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div id="pn"><button id="prev" aria-label="Previous section"><svg viewBox="0 0 24 24"><path d="M4 15l8-8 8 8"/></svg></button><button id="next" aria-label="Next section"><svg viewBox="0 0 24 24"><path d="M4 9l8 8 8-8"/></svg></button></div>
 
 <script>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -260,38 +256,32 @@ $('#steps').innerHTML=STEPS.map(([t,d])=>`<button aria-pressed="false"><b>${t}</
 $$('#steps button').forEach((b,i)=>b.onclick=()=>{clearInterval($('#fdie').t);setStage($('#fdie'),i);mark(i)});
 $('#iso').onclick=e=>{const on=$('#fdie').classList.toggle('iso');e.target.textContent=on?'Stack the layers':'Separate the layers';e.target.setAttribute('aria-pressed',on)};
 
-/* ---- sliding pages ---- */
-const track=$('#track'),pages=$$('.page'),links=$$('#nav a'),seen=new Set();
-let cur=-1,busy=false,settle;
+/* ---- scrolling ---- */
+const pages=$$('.page'),links=$$('#nav a'),seen=new Set(),bar=$('#top');
+let cur=-1;
 let d='M0 12';for(let x=0;x<1600;x+=50)d+=`H${x+25}V2H${x+50}V12`;$$('#wave path').forEach(p=>p.setAttribute('d',d));
 const lit=$('#wave .w1');lit.style.strokeDasharray='1 1';
 function enter(i){if(i===cur)return;cur=i;
  links.forEach((a,k)=>k===i?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const n=$('#nav'),a=links[i];n.scrollTo({left:a.offsetLeft-n.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});
  $('#prev').disabled=i===0;$('#next').disabled=i===pages.length-1;
- if(!seen.has(i)){seen.add(i);const q=pages[i].querySelector('.die');if(q&&pages[i].id!=='contact')play(q)}
- clearTimeout(settle);settle=setTimeout(()=>{try{history.replaceState(null,'','#'+pages[i].id)}catch{}},500)}
-function sync(){const w=track.clientWidth||1,p=track.scrollLeft/w;
- pages.forEach((s,i)=>{const d=calm.matches?0:Math.max(-1,Math.min(1,i-p));s.style.setProperty('--d',d.toFixed(3));s.style.setProperty('--a',Math.abs(d).toFixed(3))});
- lit.style.strokeDashoffset=1-(p+1)/pages.length;enter(Math.max(0,Math.min(pages.length-1,Math.round(p))))}
-let raf=0;track.addEventListener('scroll',()=>{raf||=requestAnimationFrame(()=>{raf=0;sync()})},{passive:true});
-const jump=i=>{track.scrollTo({left:i*track.clientWidth,behavior:'instant'});sync()};
-async function go(i){if(busy||i<0||i>=pages.length||i===cur)return;
- if(calm.matches)return jump(i);
- if(Math.abs(i-cur)===1)return track.scrollTo({left:i*track.clientWidth,behavior:'smooth'});
- /* far jumps: rows sweep across like standard cell rows */
- busy=true;const s=i>cur?1:-1,run=(a,b,fill)=>Promise.all($$('#wipe i').map((r,k)=>r.animate([{transform:`translateX(${a*s}%)`},{transform:`translateX(${b*s}%)`}],{duration:380,delay:(k*5%9)*28,easing:'cubic-bezier(.7,0,.2,1)',fill}).finished));
- try{await run(101,0,'both');jump(i);await run(0,-101,'both')}finally{$$('#wipe i').forEach(r=>r.getAnimations().forEach(a=>a.cancel()));busy=false}}
-const idx=h=>pages.findIndex(p=>'#'+p.id===h);
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&idx(a.hash)>=0){e.preventDefault();go(idx(a.hash))}});
+ if(!seen.has(i)){seen.add(i);const q=pages[i].querySelector('.die');if(q&&pages[i].id!=='contact')play(q)}}
+/* chip layers sit apart while a section scrolls in or out, and close up when it fills the screen */
+function sync(){const H=bar.offsetHeight,vh=innerHeight-H;let now=0;
+ pages.forEach((s,i)=>{const b=s.getBoundingClientRect(),t=b.top-H,e=b.bottom-innerHeight,d=calm.matches?0:Math.max(-1,Math.min(1,t>0?t/vh:e<0?e/vh:0));
+  s.style.setProperty('--d',d.toFixed(3));s.style.setProperty('--a',Math.max(0,(Math.abs(d)-.12)/.88).toFixed(3));if(t<=vh*.5)now=i});
+ const max=document.documentElement.scrollHeight-innerHeight,p=max>0?scrollY/max:1;if(p>.998)now=pages.length-1;
+ lit.style.strokeDashoffset=1-Math.max(.02,Math.min(1,p));enter(now)}
+let raf=0;const ask=()=>{raf||=requestAnimationFrame(()=>{raf=0;sync()})};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
+const go=i=>pages[i]?.scrollIntoView();
 $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
-addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();go(cur+k)}});
-let last=0,lock=0;track.addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
- const t=performance.now(),fresh=t-last>160;last=t;const p=pages[cur],dn=e.deltaY>0,edge=dn?p.scrollTop+p.clientHeight>=p.scrollHeight-2:p.scrollTop<=1;
- if(edge&&fresh&&t>lock){lock=t+700;go(cur+(dn?1:-1))}},{passive:true});
-addEventListener('hashchange',()=>{const i=idx(location.hash);if(i>=0)go(i)});
-const roTrack=new ResizeObserver(()=>{if(cur>=0)jump(cur)});
-const first=Math.max(0,idx(location.hash));jump(first);roTrack.observe(track);
+/* content flies in from alternating sides as it scrolls into view */
+if(!calm.matches){const FROM=['-90px 0','0 60px','90px 0','0 40px'];
+ const ioIn=new IntersectionObserver(es=>es.forEach(({target:e,isIntersecting:on})=>{if(e.getAnimations().length)return;
+  if(on&&!e.here)e.animate([{opacity:0,translate:FROM[e.k%4]},{opacity:1,translate:'0 0'}],{duration:750,delay:60*(e.k%4),easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});e.here=on}));
+ pages.forEach(p=>p.querySelectorAll('.txt>*,.in>h2,.in>figure,.in>.side,.face,.gantt>div,.cols>div').forEach((e,k)=>{e.k=k;ioIn.observe(e)}))}
+sync();
 
 /* ---- small interactions ---- */
 let steps=0,tm;$('#step').onclick=()=>{const c=$('#circ');c.classList.remove('go');void c.getBoundingClientRect();c.classList.add('go');$('#cnt').textContent='Steps: '+ ++steps;clearTimeout(tm);tm=setTimeout(()=>c.classList.remove('go'),1500)};
